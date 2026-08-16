@@ -18,10 +18,11 @@ The omnilearn brain (TF-IDF retrieval, knowledge graph, Hebbian learning, ontolo
 - OAuth → local auth (none needed, single-user offline)
 - Keep: TF-IDF retrieval, knowledge graph ingest, Hebbian-style memory weighting (lightweight), ontology
 
-### Open decision points (need tag before heavy build)
-- **Domain** (see below) — recommended: **healthcare / agriculture / coding assistant** with an African-context claim
+### Open decision points
+- **Domain**: ✋ REVISED — do NOT lock to one domain. OmniLearn's architecture is UNIVERSAL by design (knowledge graph + RAG + Hebbian brain serve any domain). Submission will **demonstrate full multi-domain capability** (healthcare, agriculture, coding, education, creative, enterprise) to prove it's not limited.
+  - The `metadata.json` `domain` enum still needs ONE value → pick the best single showcase (candidate: `autonomous_ai_agents` or the strongest demo domain) while REPORT.md + demo frame universality across all domains as the core thesis.
 - **Model size** target: aim 1.5B Q4_K_M (~1 GB) so eval stays far under 7 GB with headroom; fallback 0.5-0.8B if thermal is tight
-- **African-language support**: choose a concrete set (e.g. Yoruba, Hausa, Igbo, Swahili) + a local data corpus
+- **African-language support**: include a concrete multi-language set (e.g. Yoruba, Hausa, Igbo, Swahili) + a small local corpus → strong african_alpha_claim + language_scope breadth
 
 ---
 
@@ -30,7 +31,8 @@ The omnilearn brain (TF-IDF retrieval, knowledge graph, Hebbian learning, ontolo
 ### D1-2 (Aug 16-17) — Foundation
 - [x] Fork omnilearn-agent → omnilearn-adct-2026 (done Aug 16)
 - [x] Clone fork to workspace, confirm builds
-- [ ] Pick domain + African-language scope (MUST decide today)
+- [x] Decision: UNIVERSAL architecture — demo across all domains, not locked to one (Cloud call, Aug 16)
+- [ ] Confirm open-language set + GGUF model candidates
 - [ ] Choose candidate GGUF model(s); download weights; verify llama.cpp runs on this machine
 - [ ] Establish RAM/thermal baseline with adtc-profiler (participant mode)
 
@@ -63,19 +65,23 @@ The omnilearn brain (TF-IDF retrieval, knowledge graph, Hebbian learning, ontolo
 
 ---
 
-## Domain candidates (pick ONE)
+## Domain — UNIVERSAL (not locked)
 
-| Domain | Fit w/ omnilearn brain | Real African need | Effort |
-|--------|:---:|:---:|:---:|
-| **Healthcare** | High (medical KB retrieval) | High (clinics w/o internet) | Med |
-| **Agriculture** | High (crop/farm KB, local languages) | High (farmers offline) | Med |
-| **Coding assistant** | Med (offline code KB) | Med | Low-Med |
-| Creative writing | Med | Med | Low |
-| Math/scientific | Low (needs strong base model) | Med | Med-High |
-| Enterprise | Med | Med | Med |
-| Autonomous agents | High (memory = our strength) | Med | High |
+OmniLearn is domain-agnostic by design: the same knowledge-graph + offline-RAG + Hebbian brain powers healthcare, agriculture, coding, education, creative, enterprise.
 
-**Recommendation**: pick based on (a) having a good offline corpus we can bundle legitimately, (b) a model that handles the domain well at <2B params, (c) a strong African-context story. Healthcare + agriculture both excellent. Open to your call.
+- **Submission framing**: prove universality — one brain, many domains. Show the SAME local model + knowledge base answering accurate, useful queries across categories (medical, farming, code, study help, creative, business).
+- `metadata.json` `domain` enum gets ONE value (required by template) → pick the strongest standalone showcase (candidate `autonomous_ai_agents`, fallback the domain with best demo); REPORT + demo emphasize it applies to ALL domains.
+- `african_alpha_claim: true` + broad `language_scope` (Yoruba, Hausa, Igbo, Swahili, ...) = bonus eligibility.
+
+### Demo domains to cover (pick 3-5 for the demo video)
+1. Healthcare (offline clinic QA, symptom triage, drug info)
+2. Agriculture (crop/soil/pest guidance for farmers, local language)
+3. Education (study help, explanation)
+4. Coding assistant (offline code Q&A / generation)
+5. Creative writing (stories, business copy)
+
+### Effort note
+Because the architecture is shared, adding a domain = adding a curated local corpus + test prompts. Cost per extra domain is low once the offline-RAG pipeline exists — this breadth is a differentiator, not busywork.
 
 ---
 
